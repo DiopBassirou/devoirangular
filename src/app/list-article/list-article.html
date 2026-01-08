@@ -1,0 +1,6 @@
+<button (click)="getArticles()">Rafraichir</button>
+<button (click)="postArticles()">Ajouter</button>
+@for (article of articles; track $index) {
+
+    <h3>{{article.titre}}</h3>
+}

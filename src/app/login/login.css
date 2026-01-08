@@ -1,0 +1,200 @@
+/* Reset basique */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fond pleine page style néon */
+:host {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  padding: 20px;
+}
+
+/* Carte principale futuriste */
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, #020617, #020617);
+  border-radius: 20px;
+  padding: 28px 22px;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.25);
+}
+
+/* Titres */
+h1 {
+  text-align: center;
+  font-size: 24px;
+  color: #e5e7eb;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+/* Bloc règles */
+.rules-card {
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.15);
+}
+
+.rules-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 8px;
+}
+
+.rules-card ul {
+  list-style: none;
+}
+
+.rules-card li {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* Couleurs des règles */
+.rules-card li.valid {
+  color: #4ade80;
+}
+
+.rules-card li.invalid {
+  color: #f87171;
+}
+
+/* Champs */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  color: #cbd5f5;
+  font-size: 12px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Input + status */
+.input-wrapper {
+  position: relative;
+}
+
+/* Inputs futuristes */
+input {
+  width: 100%;
+  padding: 12px 70px 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+/* Focus */
+input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
+}
+
+/* États validation */
+input.valid {
+  border-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+}
+
+input.invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+/* Badge OK / KO */
+.status {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status.ok {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid #22c55e;
+}
+
+.status.ko {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+}
+
+/* Bouton */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+/* Actif */
+button.enabled {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  color: white;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+button.enabled:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.9);
+}
+
+/* Désactivé */
+button.disabled {
+  background: #020617;
+  color: #475569;
+  border: 1px solid #1e293b;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+}

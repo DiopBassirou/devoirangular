@@ -1,0 +1,85 @@
+<div class="container">
+  <h1>Connexion</h1>
+  <p class="subtitle">Veuillez entrer vos identifiants</p>
+
+  <!-- Bloc règles -->
+  <div class="rules-card">
+    <p class="rules-title">Règles pour l'email</p>
+    <ul>
+      <li [ngClass]="{'valid': emailRules.noSpecialChars, 'invalid': !emailRules.noSpecialChars}">
+        Pas de caractères spéciaux (sauf @ et .)
+      </li>
+      <li [ngClass]="{'valid': emailRules.validFormat, 'invalid': !emailRules.validFormat}">
+        Format email valide (ex : exemple@test.com)
+      </li>
+    </ul>
+
+    <p class="rules-title">Règles pour le mot de passe</p>
+    <ul>
+      <li [ngClass]="{'valid': passwordRules.minLength, 'invalid': !passwordRules.minLength}">
+        Au moins 8 caractères
+      </li>
+      <li [ngClass]="{'valid': passwordRules.hasUppercase, 'invalid': !passwordRules.hasUppercase}">
+        Au moins une lettre majuscule
+      </li>
+      <li [ngClass]="{'valid': passwordRules.hasSpecialChar, 'invalid': !passwordRules.hasSpecialChar}">
+        Au moins un caractère spécial
+      </li>
+    </ul>
+  </div>
+
+  <!-- Champ email -->
+  <div class="form-group">
+    <label for="email">Email</label>
+    <div class="input-wrapper">
+      <input
+        type="text"
+        id="email"
+        [(ngModel)]="email"
+        (input)="onEmailInput()"
+        placeholder="votre@email.com"
+        [ngClass]="{
+          'valid': emailTouched && email && isEmailValid,
+          'invalid': emailTouched && email && !isEmailValid
+        }"
+      />
+      @if (emailTouched && email) {
+        <span class="status" [ngClass]="{'ok': isEmailValid, 'ko': !isEmailValid}">
+          {{ isEmailValid ? 'OK' : 'KO' }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <!-- Champ mot de passe -->
+  <div class="form-group">
+    <label for="password">Mot de passe</label>
+    <div class="input-wrapper">
+      <input
+        type="password"
+        id="password"
+        [(ngModel)]="password"
+        (input)="onPasswordInput()"
+        placeholder="••••••••"
+        [ngClass]="{
+          'valid': passwordTouched && password && isPasswordValid,
+          'invalid': passwordTouched && password && !isPasswordValid
+        }"
+      />
+      @if (passwordTouched && password) {
+        <span class="status" [ngClass]="{'ok': isPasswordValid, 'ko': !isPasswordValid}">
+          {{ isPasswordValid ? 'OK' : 'KO' }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <!-- Bouton -->
+  <button
+    (click)="onSubmit()"
+    [disabled]="!isFormValid"
+    [ngClass]="{'enabled': isFormValid, 'disabled': !isFormValid}"
+  >
+    Valider
+  </button>
+</div>
